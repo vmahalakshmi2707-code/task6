@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KART — E-Commerce User Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F3EF;
+  --white:#FFFFFF;
+  --ink:#111110;
+  --ink2:#3D3C39;
+  --ink3:#6E6D69;
+  --ink4:#A8A7A3;
+  --border:#E2E0DB;
+  --border2:#CCC9C2;
+  --accent:#E8480C;
+  --accent2:#FF6B3D;
+  --accent-bg:rgba(232,72,12,.07);
+  --accent-border:rgba(232,72,12,.18);
+  --green:#1A7F5A;
+  --green-bg:rgba(26,127,90,.07);
+  --green-border:rgba(26,127,90,.2);
+  --blue:#1E55D0;
+  --blue-bg:rgba(30,85,208,.06);
+  --amber:#C47E0A;
+  --amber-bg:rgba(196,126,10,.08);
+  --red:#C13535;
+  --red-bg:rgba(193,53,53,.07);
+  --shadow:0 1px 4px rgba(17,17,16,.06),0 4px 16px rgba(17,17,16,.06);
+  --shadow-md:0 2px 8px rgba(17,17,16,.08),0 8px 32px rgba(17,17,16,.1);
+  --font-display:'Syne',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'Roboto Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--border)}
+::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:3px}
+
+header{
+  background:var(--white);border-bottom:1.5px solid var(--border);
+  padding:0 40px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+}
+.h-brand{display:flex;align-items:center;gap:12px}
+.h-logo{width:32px;height:32px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.85rem;font-weight:800;color:#fff}
+.h-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--ink)}
+.h-sub{font-family:var(--font-mono);font-size:.62rem;color:var(--ink4);margin-top:1px;letter-spacing:.04em}
+.h-tabs{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:3px}
+.h-tab{padding:6px 16px;border-radius:6px;font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.05em;cursor:pointer;border:none;background:transparent;color:var(--ink3);transition:all .18s}
+.h-tab:hover{background:var(--border);color:var(--ink)}
+.h-tab.on{background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
+.h-meta{display:flex;align-items:center;gap:10px}
+.meta-pill{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;border-radius:4px;padding:3px 9px;border:1px solid var(--border2);color:var(--ink3)}
+.meta-pill.accent{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ══ FLOW VIEW ══ */
+.flow-view{padding:36px 40px 80px}
+.flow-hero{margin-bottom:32px}
+.flow-hero h1{font-family:var(--font-display);font-size:1.9rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.flow-hero p{font-size:.88rem;color:var(--ink3);line-height:1.65;max-width:560px}
+
+.summary-bar{display:flex;background:var(--white);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.sb-item{flex:1;padding:16px 20px;border-right:1.5px solid var(--border)}
+.sb-item:last-child{border-right:none}
+.sb-num{font-family:var(--font-display);font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:3px}
+.sb-label{font-size:.72rem;color:var(--ink3);font-weight:500}
+
+.flow-legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px 20px;background:var(--white);border:1.5px solid var(--border);border-radius:10px;margin-bottom:32px}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--ink3)}
+.leg-box{width:14px;height:14px;border-radius:3px;border:1.5px solid;flex-shrink:0}
+
+.flow-rail-wrap{overflow-x:auto;padding-bottom:20px;margin-bottom:40px}
+.flow-rail{display:flex;align-items:center;min-width:max-content;gap:0;padding:20px 4px 16px}
+
+.fn{display:flex;flex-direction:column;align-items:center;position:relative}
+.fn-box{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:18px 20px 16px;width:165px;cursor:pointer;transition:all .2s;position:relative;box-shadow:var(--shadow);text-align:center}
+.fn-box:hover,.fn-box.hi{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg),var(--shadow-md);transform:translateY(-2px)}
+.fn-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-family:var(--font-mono);font-size:.57rem;font-weight:500;padding:2px 10px;border-radius:10px;white-space:nowrap;letter-spacing:.04em}
+.fn-icon{font-size:1.8rem;margin-bottom:8px;display:block}
+.fn-name{font-family:var(--font-display);font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.fn-desc{font-size:.63rem;color:var(--ink3);line-height:1.4}
+
+.fc{display:flex;align-items:center;min-width:70px;position:relative}
+.fc-line{height:2px;width:100%;background:linear-gradient(90deg,var(--border2),var(--accent));position:relative}
+.fc-arr{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--accent)}
+.fc-lbl{position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--font-mono);font-size:.58rem;color:var(--ink3);background:var(--bg);padding:2px 7px;border-radius:4px;border:1px solid var(--border)}
+
+.diamond-wrap{display:flex;align-items:center;justify-content:center;margin:0 8px}
+.diamond{width:72px;height:72px;background:var(--amber-bg);border:2px solid rgba(196,126,10,.3);transform:rotate(45deg);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.diamond-text{transform:rotate(-45deg);font-family:var(--font-mono);font-size:.6rem;font-weight:500;color:var(--amber);text-align:center;line-height:1.3}
+
+.branch-lbl{font-family:var(--font-mono);font-size:.6rem;font-weight:500;padding:2px 8px;border-radius:3px}
+.by{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.bn{background:var(--red-bg);color:var(--red);border:1px solid rgba(193,53,53,.2)}
+
+.fn-abandon{background:var(--red-bg);border:1.5px dashed rgba(193,53,53,.3);border-radius:8px;padding:10px 14px;font-size:.68rem;color:var(--red);text-align:center;margin-top:8px;width:165px}
+.fn-success{background:var(--green-bg);border:2px solid var(--green-border);border-radius:12px;padding:18px 20px;width:165px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:all .2s}
+.fn-success:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+
+.decision-section{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:28px 32px;margin-bottom:28px}
+.ds-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ds-sub{font-size:.8rem;color:var(--ink3);margin-bottom:22px}
+.decision-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.dg-card{border-radius:10px;border:1.5px solid var(--border);padding:16px 18px;background:var(--bg)}
+.dg-trigger{font-family:var(--font-mono);font-size:.6rem;color:var(--ink4);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.dg-q{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--amber);margin-bottom:10px}
+.dg-out{font-size:.74rem;color:var(--ink2);line-height:1.5}
+.dg-out b{font-weight:600}
+
+/* ══ STORYBOARD VIEW ══ */
+.story-view{padding:36px 40px 80px}
+.story-hero{margin-bottom:32px}
+.story-hero h1{font-family:var(--font-display);font-size:1.9rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.story-hero p{font-size:.88rem;color:var(--ink3);line-height:1.65;max-width:560px}
+
+.prog-bar{display:flex;background:var(--white);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:44px}
+.pb-step{flex:1;padding:13px 14px;cursor:pointer;border-right:1.5px solid var(--border);transition:background .18s;display:flex;align-items:center;gap:9px}
+.pb-step:last-child{border-right:none}
+.pb-step:hover{background:var(--bg)}
+.pb-step.on{background:var(--accent-bg)}
+.pb-circle{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.62rem;font-weight:500;color:var(--ink3);flex-shrink:0;transition:all .18s}
+.pb-step.on .pb-circle{background:var(--accent);border-color:var(--accent);color:#fff}
+.pb-step.done .pb-circle{background:var(--green);border-color:var(--green);color:#fff}
+.pb-label{font-size:.75rem;font-weight:600;color:var(--ink2)}
+.pb-step.on .pb-label{color:var(--accent)}
+
+.sb-panel{display:none}
+.sb-panel.on{display:grid;grid-template-columns:285px 1fr;gap:32px;align-items:start}
+
+/* Phone */
+.phone{background:var(--white);border-radius:38px;border:2px solid var(--ink2);overflow:hidden;box-shadow:var(--shadow-md),0 0 0 6px rgba(17,17,16,.06);position:sticky;top:80px}
+.phone-notch{background:var(--ink);padding:13px 20px 10px;display:flex;align-items:center;justify-content:space-between}
+.p-time{font-size:.72rem;font-weight:600;color:#fff;font-family:var(--font-mono)}
+.p-icons{font-size:.65rem;color:rgba(255,255,255,.8);display:flex;gap:4px}
+.phone-screen{min-height:510px;overflow:hidden}
+
+/* — SCREEN STYLES — */
+.sc-nav{background:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.sc-nav-logo{font-family:var(--font-display);font-size:.95rem;font-weight:800;color:var(--ink)}
+.sc-search{margin:10px 12px 8px;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--ink4)}
+.sc-banner{margin:0 12px 10px;border-radius:11px;overflow:hidden;height:88px;background:linear-gradient(135deg,#E8480C,#FF7C50);padding:14px;display:flex;flex-direction:column;justify-content:center}
+.sc-banner-tag{font-family:var(--font-mono);font-size:.54rem;color:rgba(255,255,255,.7);letter-spacing:.08em;margin-bottom:3px}
+.sc-banner-title{font-family:var(--font-display);font-size:.95rem;font-weight:800;color:#fff;margin-bottom:2px}
+.sc-banner-cta{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:4px;padding:3px 8px;font-size:.6rem;font-weight:600;color:#fff;width:fit-content}
+.sc-row-title{padding:0 14px 7px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:var(--ink)}
+.sc-row-title span{font-size:.62rem;color:var(--ink4);font-weight:400}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
+.sc-card{background:#fff;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.sc-card-img{height:62px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.sc-card-body{padding:5px 8px 8px}
+.sc-card-name{font-size:.62rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.sc-card-price{font-size:.67rem;font-weight:700;color:var(--accent)}
+
+.sc-back{padding:9px 13px;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:var(--ink3);border-bottom:1px solid var(--border);background:#fff}
+.sc-big-img{height:145px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:var(--bg);border-bottom:1px solid var(--border)}
+.sc-pbody{padding:13px}
+.sc-pname{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+.sc-pprice{font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:4px}
+.sc-prating{font-size:.65rem;color:var(--amber);margin-bottom:9px}
+.sc-sizes{display:flex;gap:5px;margin-bottom:10px}
+.sc-sz{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:600;color:var(--ink2)}
+.sc-sz.s{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.sc-stock{font-size:.65rem;color:var(--green);display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.sc-add{width:100%;border-radius:9px;padding:11px;background:var(--accent);border:none;font-family:var(--font-display);font-size:.82rem;font-weight:700;color:#fff;cursor:pointer}
+
+.sc-cart-bg{background:#FAFAF8}
+.sc-cart-head{padding:11px 14px;font-family:var(--font-display);font-size:.9rem;font-weight:800;color:var(--ink);border-bottom:1px solid var(--border);background:#fff}
+.sc-items{padding:10px 12px}
+.sc-ci{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px;margin-bottom:7px}
+.sc-ci-img{width:42px;height:42px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.sc-ci-name{font-size:.63rem;font-weight:600;color:var(--ink)}
+.sc-ci-price{font-size:.6rem;color:var(--ink3)}
+.sc-ci-qty{margin-left:auto;display:flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-size:.6rem;font-weight:600;color:var(--ink)}
+.sc-coupon-wrap{display:flex;gap:6px;margin:0 12px 8px}
+.sc-coupon-wrap input{flex:1;border:1.5px solid var(--green-border);border-radius:7px;padding:7px 10px;font-size:.65rem;color:var(--green);font-weight:600;background:var(--green-bg);font-family:var(--font-mono)}
+.sc-coupon-apply{background:var(--bg);border:1.5px solid var(--border);border-radius:7px;padding:7px 12px;font-size:.65rem;font-weight:600;color:var(--green);cursor:pointer}
+.sc-savings{margin:0 12px 7px;font-size:.63rem;color:var(--green);background:var(--green-bg);border:1px solid var(--green-border);border-radius:6px;padding:5px 9px}
+.sc-total{margin:0 12px;background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:9px}
+.sc-trow{display:flex;justify-content:space-between;font-size:.68rem;color:var(--ink3);padding:3px 0;border-bottom:1px solid var(--border)}
+.sc-trow:last-child{border:none;font-weight:700;font-size:.76rem;color:var(--ink);padding-top:6px}
+.sc-cta{margin:0 12px;width:calc(100% - 24px);background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px;font-family:var(--font-display);font-size:.8rem;font-weight:700;cursor:pointer}
+
+.sc-checkout-bg{background:#FAFAF8}
+.sc-co-head{padding:10px 13px;background:#fff;border-bottom:1px solid var(--border)}
+.sc-co-title{font-family:var(--font-display);font-size:.88rem;font-weight:800;color:var(--ink)}
+.sc-prog{display:flex;gap:4px;padding:8px 13px;align-items:center}
+.sc-ps{height:3px;flex:1;border-radius:2px;background:var(--border)}
+.sc-ps.d{background:var(--accent)}
+.sc-ps.a{background:var(--accent);opacity:.45}
+.sc-form{padding:0 12px 12px}
+.sc-flbl{font-family:var(--font-mono);font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;margin-top:9px;display:block}
+.sc-finput{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:7px 10px;font-size:.7rem;color:var(--ink);background:#fff}
+.sc-frow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sc-dopt{border:1.5px solid var(--border);border-radius:7px;padding:7px 9px;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;background:#fff}
+.sc-dopt.s{border-color:var(--accent);background:var(--accent-bg)}
+.sc-dopt-name{font-size:.67rem;font-weight:600;color:var(--ink)}
+.sc-dopt-detail{font-size:.59rem;color:var(--ink3)}
+.sc-dopt-price{font-size:.67rem;font-weight:700;color:var(--accent)}
+.sc-cont{width:100%;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:10px;font-family:var(--font-display);font-size:.78rem;font-weight:700;cursor:pointer;margin-top:9px}
+
+.sc-pm-row{display:flex;gap:5px;padding:9px 12px}
+.sc-pm{flex:1;border:1.5px solid var(--border);border-radius:7px;padding:7px 5px;text-align:center;font-size:.64rem;font-weight:600;color:var(--ink2);background:#fff;cursor:pointer}
+.sc-pm.s{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.sc-card-field{margin:0 12px 7px;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:11px}
+.sc-card-num{font-family:var(--font-mono);font-size:.77rem;color:var(--ink);letter-spacing:.12em;margin-bottom:5px}
+.sc-card-meta{display:flex;justify-content:space-between;font-size:.62rem;color:var(--ink3)}
+.sc-security{display:flex;align-items:center;gap:6px;padding:0 12px 9px;font-size:.62rem;color:var(--green)}
+.sc-pay-sum{margin:0 12px 9px;background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px}
+.sc-pay-row{display:flex;justify-content:space-between;font-size:.67rem;color:var(--ink3);padding:3px 0;border-bottom:1px solid var(--border)}
+.sc-pay-row:last-child{border:none;font-weight:700;font-size:.75rem;color:var(--ink);padding-top:6px}
+.sc-pay-btn{margin:0 12px;width:calc(100% - 24px);background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px;font-family:var(--font-display);font-size:.8rem;font-weight:700;cursor:pointer}
+
+.sc-confirm-wrap{background:#fff;min-height:510px;display:flex;flex-direction:column;align-items:center;padding:28px 18px 18px}
+.sc-ci-ico{width:62px;height:62px;border-radius:50%;background:var(--green-bg);border:2px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:12px}
+.sc-cf-title{font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:4px;text-align:center}
+.sc-cf-sub{font-size:.7rem;color:var(--ink3);text-align:center;margin-bottom:16px;line-height:1.5}
+.sc-oc{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:12px;margin-bottom:12px}
+.sc-oc-row{display:flex;justify-content:space-between;font-size:.67rem;padding:4px 0;border-bottom:1px solid var(--border);color:var(--ink3)}
+.sc-oc-row:last-child{border:none;font-weight:700;color:var(--ink)}
+.sc-oc-val{font-family:var(--font-mono);font-size:.63rem;color:var(--ink);font-weight:500}
+.sc-track{width:100%;background:var(--green-bg);border:1.5px solid var(--green-border);color:var(--green);border-radius:9px;padding:10px;font-family:var(--font-display);font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:7px}
+.sc-shop{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--ink2);border-radius:9px;padding:10px;font-family:var(--font-display);font-size:.78rem;font-weight:700;cursor:pointer}
+
+/* Annotation panel */
+.ann-panel{}
+.ann-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ann-ttl{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ann-url{font-family:var(--font-mono);font-size:.62rem;color:var(--ink4);background:var(--white);border:1px solid var(--border);border-radius:5px;padding:4px 10px}
+.ann-cards{display:flex;flex-direction:column;gap:12px}
+.ann-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:15px 17px;position:relative;overflow:hidden}
+.ann-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.ann-card.g::before{background:var(--green)}
+.ann-card.a::before{background:var(--amber)}
+.ann-card.r::before{background:var(--red)}
+.ann-card.b::before{background:var(--blue)}
+.ac-hdr{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.ac-ico{font-size:.95rem}
+.ac-ttl{font-size:.8rem;font-weight:700;color:var(--ink)}
+.ac-body{font-size:.77rem;color:var(--ink2);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-family:var(--font-mono);font-size:.58rem;padding:3px 9px;border-radius:4px;border:1px solid var(--border);color:var(--ink3);background:var(--bg)}
+.chip.oa{color:var(--accent);background:var(--accent-bg);border-color:var(--accent-border)}
+.chip.og{color:var(--green);background:var(--green-bg);border-color:var(--green-border)}
+.chip.or{color:var(--red);background:var(--red-bg);border-color:rgba(193,53,53,.2)}
+
+.screen-nav{display:flex;gap:10px;align-items:center;margin-top:20px}
+.snb{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.04em;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--ink2);transition:all .18s}
+.snb:hover{background:var(--bg);border-color:var(--border2)}
+.snb.nx{background:var(--accent);color:#fff;border-color:var(--accent)}
+.snb.nx:hover{background:#c73a08}
+.snb.ok{background:var(--green);color:#fff;border-color:var(--green)}
+
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.mc{background:var(--white);border:1.5px solid var(--border);border-radius:9px;padding:13px 15px}
+.mc-num{font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:2px}
+.mc-lbl{font-size:.68rem;color:var(--ink3)}
+.mc-note{font-size:.62rem;color:var(--ink4);margin-top:2px}
+
+@media(max-width:900px){
+  header{padding:0 20px}
+  .flow-view,.story-view{padding:24px 20px 60px}
+  .sb-panel.on{grid-template-columns:1fr}
+  .phone{position:static;margin-bottom:22px;max-width:275px;margin-left:auto;margin-right:auto}
+  .decision-grid{grid-template-columns:1fr 1fr}
+  .h-meta{display:none}
+}
+@media(max-width:600px){
+  .decision-grid{grid-template-columns:1fr}
+  .prog-bar{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-brand">
+    <div class="h-logo">K</div>
+    <div>
+      <div class="h-title">KART — User Flow</div>
+      <div class="h-sub">E-COMMERCE · HOME → CONFIRMATION · v2.1</div>
+    </div>
+  </div>
+  <div class="h-tabs">
+    <button class="h-tab on" onclick="switchTab('flow',this)">⬡ Flow Map</button>
+    <button class="h-tab" onclick="switchTab('story',this)">☰ Storyboard</button>
+  </div>
+  <div class="h-meta">
+    <span class="meta-pill">5 Screens</span>
+    <span class="meta-pill">6 Decisions</span>
+    <span class="meta-pill accent">Interactive</span>
+  </div>
+</header>
+
+<!-- ══ FLOW MAP ══ -->
+<div class="view on" id="tab-flow">
+<div class="flow-view">
+
+  <div class="flow-hero">
+    <h1>User Journey Map</h1>
+    <p>Complete end-to-end mapping of every screen, action, decision gate, and alternate path — from first app load to order confirmation. Click any screen to jump to its storyboard.</p>
+  </div>
+
+  <div class="summary-bar">
+    <div class="sb-item"><div class="sb-num">5</div><div class="sb-label">Core Screens</div></div>
+    <div class="sb-item"><div class="sb-num">12</div><div class="sb-label">User Actions</div></div>
+    <div class="sb-item"><div class="sb-num">6</div><div class="sb-label">Decision Gates</div></div>
+    <div class="sb-item"><div class="sb-num">3</div><div class="sb-label">Alternate Paths</div></div>
+    <div class="sb-item"><div class="sb-num">1</div><div class="sb-label">Happy Path</div></div>
+  </div>
+
+  <div class="flow-legend">
+    <div class="leg-item"><div class="leg-box" style="border-color:var(--border2);background:var(--white)"></div>Screen / Page</div>
+    <div class="leg-item"><div class="leg-box" style="border-color:rgba(196,126,10,.3);background:var(--amber-bg);transform:rotate(45deg);border-radius:2px"></div>Decision Gate</div>
+    <div class="leg-item"><div class="leg-box" style="border-color:var(--green-border);background:var(--green-bg)"></div>Success State</div>
+    <div class="leg-item"><div class="leg-box" style="border-color:rgba(193,53,53,.3);background:var(--red-bg)"></div>Abandon / Error</div>
+    <div class="leg-item" style="margin-left:auto;font-size:.65rem;color:var(--ink4)">← Click any screen node to open storyboard</div>
+  </div>
+
+  <!-- Horizontal flow rail -->
+  <div class="flow-rail-wrap">
+    <div class="flow-rail">
+
+      <div style="background:var(--ink);color:#fff;border-radius:50px;padding:9px 20px;font-family:var(--font-mono);font-size:.64rem;font-weight:500;letter-spacing:.06em;white-space:nowrap;margin-right:6px">◉ APP LAUNCH</div>
+
+      <div class="fc"><div class="fc-line"><div class="fc-arr"></div></div></div>
+
+      <div class="fn">
+        <div class="fn-box hi" onclick="goToScreen(0)">
+          <div class="fn-badge">SCREEN 01</div>
+          <span class="fn-icon">🏠</span>
+          <div class="fn-name">Home</div>
+          <div class="fn-desc">Browse, search, hero banner</div>
+        </div>
+      </div>
+
+      <div class="fc" style="min-width:80px"><div class="fc-line"><div class="fc-arr"></div></div><div class="fc-lbl">Tap product</div></div>
+
+      <div class="fn">
+        <div class="fn-box" onclick="goToScreen(1)">
+          <div class="fn-badge">SCREEN 02</div>
+          <span class="fn-icon">📦</span>
+          <div class="fn-name">Product Detail</div>
+          <div class="fn-desc">Images, variants, reviews</div>
+        </div>
+      </div>
+
+      <div class="fc" style="min-width:88px"><div class="fc-line"><div class="fc-arr"></div></div><div class="fc-lbl">Select size + Add</div></div>
+
+      <div class="fn">
+        <div class="fn-box" onclick="goToScreen(2)">
+          <div class="fn-badge">SCREEN 03</div>
+          <span class="fn-icon">🛒</span>
+          <div class="fn-name">Cart</div>
+          <div class="fn-desc">Items, coupon, total</div>
+        </div>
+      </div>
+
+      <!-- Auth decision -->
+      <div style="display:flex;align-items:center;flex-direction:column;margin:0 6px">
+        <div class="fc" style="min-width:40px"><div class="fc-line"><div class="fc-arr"></div></div></div>
+        <div class="diamond-wrap">
+          <div class="diamond"><div class="diamond-text">Logged<br>in?</div></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:5px">
+          <span class="branch-lbl by">YES</span>
+          <span class="branch-lbl bn">NO ↙</span>
+        </div>
+      </div>
+
+      <div class="fn">
+        <div class="fn-box" onclick="goToScreen(3)">
+          <div class="fn-badge">SCREEN 04</div>
+          <span class="fn-icon">📋</span>
+          <div class="fn-name">Checkout</div>
+          <div class="fn-desc">Address, delivery option</div>
+        </div>
+        <div class="fn-abandon">🔑 Login / OTP<br><span style="font-size:.6rem;opacity:.7">→ Redirect after auth</span></div>
+      </div>
+
+      <div class="fc" style="min-width:80px"><div class="fc-line"><div class="fc-arr"></div></div><div class="fc-lbl">Continue to payment</div></div>
+
+      <div class="fn">
+        <div class="fn-box" onclick="goToScreen(4)">
+          <div class="fn-badge">SCREEN 05</div>
+          <span class="fn-icon">💳</span>
+          <div class="fn-name">Payment</div>
+          <div class="fn-desc">Card / UPI / COD</div>
+        </div>
+      </div>
+
+      <!-- Payment decision -->
+      <div style="display:flex;align-items:center;flex-direction:column;margin:0 6px">
+        <div class="fc" style="min-width:40px"><div class="fc-line"><div class="fc-arr"></div></div></div>
+        <div class="diamond-wrap">
+          <div class="diamond"><div class="diamond-text">Payment<br>OK?</div></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:5px">
+          <span class="branch-lbl by">YES</span>
+          <span class="branch-lbl bn">NO ↙</span>
+        </div>
+      </div>
+
+      <div class="fn">
+        <div class="fn-success" onclick="goToScreen(5)">
+          <div style="font-size:1.8rem;margin-bottom:6px">🎉</div>
+          <div style="font-family:var(--font-display);font-size:.82rem;font-weight:700;color:var(--green)">Confirmed!</div>
+          <div style="font-size:.62rem;color:var(--ink3);margin-top:2px">Email + push sent</div>
+        </div>
+        <div class="fn-abandon" style="margin-top:8px">⚠ Payment Failed<br><span style="font-size:.6rem;opacity:.7">Retry or change method</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Decision breakdown -->
+  <div class="decision-section">
+    <div class="ds-title">Decision Gates — Full Breakdown</div>
+    <div class="ds-sub">Every conditional branch with its trigger, both outcomes, and the UX handling for each path.</div>
+    <div class="decision-grid">
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 1 · Product Detail</div>
+        <div class="dg-q">Is a size selected?</div>
+        <div class="dg-out"><b>YES →</b> Add to Cart proceeds, toast confirmation appears.<br><br><b>NO →</b> Size picker shakes with error highlight. CTA stays disabled until selection is made.</div>
+      </div>
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 2 · Product Detail</div>
+        <div class="dg-q">Is item in stock?</div>
+        <div class="dg-out"><b>YES →</b> Normal add-to-cart flow.<br><br><b>NO →</b> Button replaced with "Notify Me". User enters email/phone for back-in-stock alert. Wishlist save is offered.</div>
+      </div>
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 3 · Cart → Checkout</div>
+        <div class="dg-q">Is the user logged in?</div>
+        <div class="dg-out"><b>YES →</b> Navigate to Checkout with pre-filled address.<br><br><b>NO →</b> Login/OTP bottom sheet appears. On success, redirect to Checkout. Cart state is always preserved.</div>
+      </div>
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 4 · Checkout Form</div>
+        <div class="dg-q">Is address form valid?</div>
+        <div class="dg-out"><b>YES →</b> Proceed to Payment screen, passing address + delivery choice.<br><br><b>NO →</b> Highlight invalid fields with inline error messages. PIN auto-fills city/state.</div>
+      </div>
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 5 · Payment Form</div>
+        <div class="dg-q">Is payment method valid?</div>
+        <div class="dg-out"><b>YES →</b> Submit to payment gateway. Show loading indicator. Disable pay button.<br><br><b>NO →</b> Highlight fields with inline format hints (e.g. MM/YY for expiry).</div>
+      </div>
+      <div class="dg-card">
+        <div class="dg-trigger">Gate 6 · Gateway Response</div>
+        <div class="dg-q">Did payment succeed?</div>
+        <div class="dg-out"><b>SUCCESS →</b> Create order record → trigger confirmation email + push → show Confirmation screen.<br><br><b>FAIL →</b> Show specific error. Offer retry or alternate payment. Cart never lost.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ STORYBOARD ══ -->
+<div class="view" id="tab-story">
+<div class="story-view">
+
+  <div class="story-hero">
+    <h1>Screen-by-Screen Storyboard</h1>
+    <p>Step through each screen in the purchase journey. Every panel shows a live phone mockup, a detailed UX breakdown, user actions, and key conversion metrics.</p>
+  </div>
+
+  <div class="prog-bar" id="prog">
+    <div class="pb-step on" onclick="setScreen(0)"><div class="pb-circle">1</div><div class="pb-label">Home</div></div>
+    <div class="pb-step" onclick="setScreen(1)"><div class="pb-circle">2</div><div class="pb-label">Product</div></div>
+    <div class="pb-step" onclick="setScreen(2)"><div class="pb-circle">3</div><div class="pb-label">Cart</div></div>
+    <div class="pb-step" onclick="setScreen(3)"><div class="pb-circle">4</div><div class="pb-label">Checkout</div></div>
+    <div class="pb-step" onclick="setScreen(4)"><div class="pb-circle">5</div><div class="pb-label">Payment</div></div>
+    <div class="pb-step" onclick="setScreen(5)"><div class="pb-circle">✓</div><div class="pb-label">Confirmed</div></div>
+  </div>
+
+  <!-- SCREEN 0: HOME -->
+  <div class="sb-panel on" id="sc0">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen" style="background:#FAFAF8">
+        <div class="sc-nav"><div class="sc-nav-logo">KART</div><div style="display:flex;gap:10px;font-size:1.1rem">🔍 🛒 👤</div></div>
+        <div class="sc-search"><span>🔍</span> Search products, brands…</div>
+        <div class="sc-banner">
+          <div class="sc-banner-tag">SUMMER SALE · UP TO 40% OFF</div>
+          <div class="sc-banner-title">New Arrivals</div>
+          <div class="sc-banner-cta">Shop Now →</div>
+        </div>
+        <div class="sc-row-title">Trending <span>View all →</span></div>
+        <div class="sc-grid">
+          <div class="sc-card"><div class="sc-card-img" style="background:#FFF0EB">👟</div><div class="sc-card-body"><div class="sc-card-name">Air Runner X</div><div class="sc-card-price">₹2,499</div></div></div>
+          <div class="sc-card"><div class="sc-card-img" style="background:#EBF0FF">🧥</div><div class="sc-card-body"><div class="sc-card-name">Urban Jacket</div><div class="sc-card-price">₹3,999</div></div></div>
+          <div class="sc-card"><div class="sc-card-img" style="background:#FFFAEB">⌚</div><div class="sc-card-body"><div class="sc-card-name">SmartWatch S2</div><div class="sc-card-price">₹8,999</div></div></div>
+          <div class="sc-card"><div class="sc-card-img" style="background:#F5EBFF">👜</div><div class="sc-card-body"><div class="sc-card-name">Mini Tote</div><div class="sc-card-price">₹1,299</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Home Feed</div><div class="ann-url">kart.app/</div></div>
+      <div class="ann-cards">
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Drive product discovery. The user lands here from app open, push notification, or a marketing link. Must communicate brand value and surface compelling products within 3 seconds.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">User Actions</div></div><div class="ac-body">All entry points into the catalogue:</div><div class="chips"><span class="chip oa">Tap product card</span><span class="chip oa">Search bar</span><span class="chip">Tap banner CTA</span><span class="chip">Browse categories</span><span class="chip">Open cart</span></div></div>
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">➡️</span><div class="ac-ttl">Primary Next Step</div></div><div class="ac-body">Tapping any product card → <strong>Product Detail</strong> screen. Search → filtered list → Product Detail.</div></div>
+        <div class="ann-card a"><div class="ac-hdr"><span class="ac-ico">📊</span><div class="ac-ttl">Key UX Metrics</div></div><div class="ac-body"></div><div class="chips"><span class="chip">Banner CTR</span><span class="chip">Product tap rate</span><span class="chip">Search use %</span><span class="chip">Scroll depth</span></div></div>
+      </div>
+      <div class="screen-nav"><button class="snb nx" onclick="setScreen(1)">Next: Product →</button></div>
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-num" style="color:var(--accent)">68%</div><div class="mc-lbl">Product tap rate</div><div class="mc-note">From home feed</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--blue)">22%</div><div class="mc-lbl">Search usage</div><div class="mc-note">Of all sessions</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--green)">3.2s</div><div class="mc-lbl">Time to first tap</div><div class="mc-note">Target &lt; 5s</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: PRODUCT -->
+  <div class="sb-panel" id="sc1">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen" style="background:#fff">
+        <div class="sc-back"><span>← Back</span><span>♡ &nbsp;↗</span></div>
+        <div class="sc-big-img">👟</div>
+        <div class="sc-pbody">
+          <div class="sc-pname">Air Runner X — Midnight Blue</div>
+          <div class="sc-pprice">₹2,499 <span style="font-size:.68rem;color:var(--ink4);text-decoration:line-through;font-weight:400">₹3,499</span></div>
+          <div class="sc-prating">★★★★☆ <span style="color:var(--ink3)">(284 reviews)</span></div>
+          <div style="font-size:.64rem;color:var(--ink3);margin-bottom:5px;font-weight:500">Select Size</div>
+          <div class="sc-sizes">
+            <div class="sc-sz">6</div><div class="sc-sz s">7</div><div class="sc-sz">8</div><div class="sc-sz">9</div><div class="sc-sz">10</div>
+          </div>
+          <div class="sc-stock">✓ In stock · Ships in 1–2 days</div>
+          <button class="sc-add">Add to Cart — ₹2,499</button>
+        </div>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Product Detail</div><div class="ann-url">kart.app/p/air-runner-x</div></div>
+      <div class="ann-cards">
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Provide all information needed to commit — images, pricing, sizing, social proof, and delivery info. Reduce hesitation. Every element serves the "Add to Cart" moment.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">User Actions</div></div><div class="ac-body"></div><div class="chips"><span class="chip oa">Select size / colour</span><span class="chip oa">Add to Cart</span><span class="chip">Swipe gallery</span><span class="chip">Read reviews</span><span class="chip">Wishlist ♡</span><span class="chip">Share ↗</span></div></div>
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">➡️</span><div class="ac-ttl">Primary Next Step</div></div><div class="ac-body">"Add to Cart" → toast confirmation appears. Then navigates to the <strong>Cart</strong> screen (or stays on page — A/B testable).</div></div>
+        <div class="ann-card r"><div class="ac-hdr"><span class="ac-ico">⚠️</span><div class="ac-ttl">Drop-off Risk</div></div><div class="ac-body">Users exit if size is OOS or price feels high. Show scarcity signals ("Only 3 left in size 7"), strike-through original price, and pinned 5-star quote above fold.</div></div>
+      </div>
+      <div class="screen-nav"><button class="snb" onclick="setScreen(0)">← Home</button><button class="snb nx" onclick="setScreen(2)">Next: Cart →</button></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CART -->
+  <div class="sb-panel" id="sc2">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen sc-cart-bg">
+        <div class="sc-cart-head">Your Cart (2 items)</div>
+        <div class="sc-items">
+          <div class="sc-ci"><div class="sc-ci-img">👟</div><div><div class="sc-ci-name">Air Runner X — Size 7</div><div class="sc-ci-price">₹2,499</div></div><div class="sc-ci-qty">− 1 +</div></div>
+          <div class="sc-ci"><div class="sc-ci-img">🧥</div><div><div class="sc-ci-name">Urban Jacket — M</div><div class="sc-ci-price">₹3,999</div></div><div class="sc-ci-qty">− 1 +</div></div>
+        </div>
+        <div class="sc-coupon-wrap">
+          <input value="KART50" readonly/>
+          <button class="sc-coupon-apply" style="color:var(--green)">Applied ✓</button>
+        </div>
+        <div class="sc-savings">🎉 You saved ₹500 with code KART50!</div>
+        <div class="sc-total">
+          <div class="sc-trow"><span>Subtotal</span><span>₹6,498</span></div>
+          <div class="sc-trow"><span>Discount</span><span style="color:var(--green)">−₹500</span></div>
+          <div class="sc-trow"><span>Delivery</span><span>At checkout</span></div>
+          <div class="sc-trow"><span>Total</span><span>₹5,998</span></div>
+        </div>
+        <button class="sc-cta">Proceed to Checkout →</button>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Cart Review</div><div class="ann-url">kart.app/cart</div></div>
+      <div class="ann-cards">
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Build confidence to commit. Show the full selection, pricing, and any savings. The coupon input increases perceived value and completion rate. A prominent CTA drives forward.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">User Actions</div></div><div class="ac-body"></div><div class="chips"><span class="chip oa">Proceed to Checkout</span><span class="chip">Adjust quantities</span><span class="chip">Remove item</span><span class="chip">Apply coupon</span><span class="chip">Continue shopping</span></div></div>
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">➡️</span><div class="ac-ttl">Primary Next Step</div></div><div class="ac-body">"Proceed to Checkout" → checks auth. <strong>Logged in?</strong> Go to Checkout. <strong>Not logged in?</strong> Show Login sheet, then redirect. Cart state is always preserved.</div></div>
+        <div class="ann-card a"><div class="ac-hdr"><span class="ac-ico">💡</span><div class="ac-ttl">UX Best Practice</div></div><div class="ac-body">Add "You're ₹200 away from free delivery" nudge to raise AOV. Enable swipe-to-delete. Never reset the cart on session expiry — persist to localStorage or user account.</div></div>
+      </div>
+      <div class="screen-nav"><button class="snb" onclick="setScreen(1)">← Product</button><button class="snb nx" onclick="setScreen(3)">Next: Checkout →</button></div>
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-num" style="color:var(--amber)">74%</div><div class="mc-lbl">Cart → Checkout</div><div class="mc-note">Industry avg: 60%</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--accent)">₹500</div><div class="mc-lbl">Avg coupon saving</div><div class="mc-note">Drives completion</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--green)">2.1</div><div class="mc-lbl">Avg items/cart</div><div class="mc-note">Target: 2.5</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: CHECKOUT -->
+  <div class="sb-panel" id="sc3">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen sc-checkout-bg">
+        <div class="sc-co-head">
+          <div class="sc-co-title">Checkout</div>
+          <div class="sc-prog"><div class="sc-ps d"></div><div class="sc-ps a"></div><div class="sc-ps"></div></div>
+        </div>
+        <div class="sc-form">
+          <span class="sc-flbl">Delivery Address</span>
+          <div class="sc-frow" style="margin-bottom:5px"><input class="sc-finput" value="Priya" readonly/><input class="sc-finput" value="Sharma" readonly/></div>
+          <input class="sc-finput" value="12 MG Road, Indiranagar" readonly style="margin-bottom:5px"/>
+          <div class="sc-frow"><input class="sc-finput" value="Bengaluru" readonly/><input class="sc-finput" value="560038" readonly/></div>
+          <span class="sc-flbl">Delivery Option</span>
+          <div class="sc-dopt s"><div><div class="sc-dopt-name">⚡ Express</div><div class="sc-dopt-detail">Delivered by Tomorrow</div></div><div class="sc-dopt-price">₹99</div></div>
+          <div class="sc-dopt"><div><div class="sc-dopt-name">🚚 Standard</div><div class="sc-dopt-detail">4–6 business days</div></div><div class="sc-dopt-price">Free</div></div>
+          <button class="sc-cont">Continue to Payment →</button>
+        </div>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Checkout</div><div class="ann-url">kart.app/checkout</div></div>
+      <div class="ann-cards">
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Collect delivery details with minimal friction. Pre-fill saved addresses for returning users. The progress bar shows users how close they are to completion — reduces abandonment.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">User Actions</div></div><div class="ac-body"></div><div class="chips"><span class="chip oa">Continue to Payment</span><span class="chip">Enter/edit address</span><span class="chip">Select saved address</span><span class="chip">Choose delivery speed</span></div></div>
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">➡️</span><div class="ac-ttl">Primary Next Step</div></div><div class="ac-body">After form validation, "Continue to Payment" navigates to the <strong>Payment</strong> screen, passing address and delivery selection as session state.</div></div>
+        <div class="ann-card a"><div class="ac-hdr"><span class="ac-ico">💡</span><div class="ac-ttl">UX Best Practice</div></div><div class="ac-body">Auto-detect city/state from PIN code (India Post API). Every extra form field costs ~10% conversion — keep fields minimal. Returning users should see saved address pre-selected.</div></div>
+      </div>
+      <div class="screen-nav"><button class="snb" onclick="setScreen(2)">← Cart</button><button class="snb nx" onclick="setScreen(4)">Next: Payment →</button></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: PAYMENT -->
+  <div class="sb-panel" id="sc4">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen" style="background:#FAFAF8">
+        <div class="sc-co-head" style="padding:9px 13px 7px">
+          <div class="sc-co-title">Payment</div>
+          <div class="sc-prog"><div class="sc-ps d"></div><div class="sc-ps d"></div><div class="sc-ps a"></div></div>
+        </div>
+        <div class="sc-pm-row">
+          <div class="sc-pm s">💳 Card</div>
+          <div class="sc-pm">📱 UPI</div>
+          <div class="sc-pm">💵 COD</div>
+        </div>
+        <div class="sc-card-field">
+          <div class="sc-card-num">4242 &nbsp;4242 &nbsp;4242 &nbsp;4242</div>
+          <div class="sc-card-meta"><span>Priya Sharma</span><span>08 / 27</span><span>CVV •••</span></div>
+        </div>
+        <div class="sc-security">🔒 256-bit SSL · PCI DSS compliant</div>
+        <div class="sc-pay-sum">
+          <div class="sc-pay-row"><span>Subtotal</span><span>₹5,998</span></div>
+          <div class="sc-pay-row"><span>Delivery</span><span>₹99</span></div>
+          <div class="sc-pay-row"><span>Discount</span><span style="color:var(--green)">−₹500</span></div>
+          <div class="sc-pay-row"><span>Total</span><span style="color:var(--accent)">₹5,597</span></div>
+        </div>
+        <button class="sc-pay-btn">Pay ₹5,597 Securely →</button>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Payment</div><div class="ann-url">kart.app/payment</div></div>
+      <div class="ann-cards">
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Complete the transaction with maximum trust. The highest-stakes moment in the entire journey. Every design choice — colour, spacing, copy — must reinforce security and ease.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">User Actions</div></div><div class="ac-body"></div><div class="chips"><span class="chip oa">Tap Pay Now</span><span class="chip">Switch payment method</span><span class="chip">Enter card / UPI ID</span><span class="chip">OTP verification</span></div></div>
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">➡️</span><div class="ac-ttl">Primary Next Step</div></div><div class="ac-body">Gateway success → create order record → trigger confirmation email + push notification → navigate to <strong>Order Confirmation</strong>.</div></div>
+        <div class="ann-card r"><div class="ac-hdr"><span class="ac-ico">⚠️</span><div class="ac-ttl">Failure Handling</div></div><div class="ac-body"><strong>Card declined:</strong> Show specific message (insufficient funds vs card blocked). Offer alternate method.<br><br><strong>Timeout:</strong> Retry CTA. Never clear card fields. Cart survives any failure.</div></div>
+      </div>
+      <div class="screen-nav"><button class="snb" onclick="setScreen(3)">← Checkout</button><button class="snb nx" onclick="setScreen(5)">Next: Confirmed →</button></div>
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-num" style="color:var(--accent)">91%</div><div class="mc-lbl">Payment success</div><div class="mc-note">Target: &gt;90%</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--blue)">43%</div><div class="mc-lbl">UPI preferred</div><div class="mc-note">India market data</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--red)">8%</div><div class="mc-lbl">Drop at payment</div><div class="mc-note">Reduce with trust signals</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: CONFIRMATION -->
+  <div class="sb-panel" id="sc5">
+    <div class="phone">
+      <div class="phone-notch"><span class="p-time">9:41</span><div class="p-icons"><span>▪▪▪</span><span>⚡</span></div></div>
+      <div class="phone-screen">
+        <div class="sc-confirm-wrap">
+          <div class="sc-ci-ico">🎉</div>
+          <div class="sc-cf-title">Order Confirmed!</div>
+          <div class="sc-cf-sub">Confirmation sent to<br><strong>priya@example.com</strong></div>
+          <div class="sc-oc">
+            <div class="sc-oc-row"><span>Order ID</span><span class="sc-oc-val">#ORD-77421</span></div>
+            <div class="sc-oc-row"><span>Items</span><span class="sc-oc-val">2 items</span></div>
+            <div class="sc-oc-row"><span>Delivery by</span><span class="sc-oc-val">Dec 14, 2025</span></div>
+            <div class="sc-oc-row"><span>Payment</span><span class="sc-oc-val">Card ••4242</span></div>
+            <div class="sc-oc-row"><span>Total Paid</span><span class="sc-oc-val" style="color:var(--accent)">₹5,597</span></div>
+          </div>
+          <button class="sc-track">Track My Order →</button>
+          <button class="sc-shop">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+    <div class="ann-panel">
+      <div class="ann-hdr"><div class="ann-ttl">Order Confirmed</div><div class="ann-url">kart.app/order/77421</div></div>
+      <div class="ann-cards">
+        <div class="ann-card g"><div class="ac-hdr"><span class="ac-ico">🎯</span><div class="ac-ttl">Screen Goal</div></div><div class="ac-body">Delight and reassure. The user needs to feel confident the purchase went through. Show a clear success state, the full order summary, reference number, and delivery date immediately.</div></div>
+        <div class="ann-card b"><div class="ac-hdr"><span class="ac-ico">⚡</span><div class="ac-ttl">Post-Purchase Actions</div></div><div class="ac-body"></div><div class="chips"><span class="chip og">Track order</span><span class="chip">Continue shopping</span><span class="chip">Rate experience</span><span class="chip">Share on social</span><span class="chip">Download invoice</span></div></div>
+        <div class="ann-card"><div class="ac-hdr"><span class="ac-ico">📧</span><div class="ac-ttl">Triggered Events</div></div><div class="ac-body">On screen load: <strong>Confirmation email</strong> fires. <strong>Push notification</strong> sent. <strong>Order record</strong> created in DB. <strong>Inventory</strong> decremented. <strong>Analytics</strong> "purchase" event fired.</div></div>
+        <div class="ann-card a"><div class="ac-hdr"><span class="ac-ico">💡</span><div class="ac-ttl">Retention Opportunity</div></div><div class="ac-body">Show "You might also like" recommendations below the confirmation. Post-purchase is the highest-intent moment for cross-sells and loyalty program sign-up.</div></div>
+      </div>
+      <div class="screen-nav">
+        <button class="snb" onclick="setScreen(4)">← Payment</button>
+        <button class="snb ok" onclick="setScreen(0)">↺ Restart Flow</button>
+      </div>
+      <div class="metrics-row">
+        <div class="mc"><div class="mc-num" style="color:var(--green)">4.8★</div><div class="mc-lbl">Post-purchase rating</div><div class="mc-note">Collected here</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--accent)">38%</div><div class="mc-lbl">Email open rate</div><div class="mc-note">Confirmation emails</div></div>
+        <div class="mc"><div class="mc-num" style="color:var(--blue)">22%</div><div class="mc-lbl">Repurchase in 30d</div><div class="mc-note">Retention KPI</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function switchTab(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.h-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToScreen(idx){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.h-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-story').classList.add('on');
+  document.querySelectorAll('.h-tab')[1].classList.add('on');
+  setTimeout(()=>setScreen(idx),60);
+}
+
+function setScreen(idx){
+  // panels
+  for(let i=0;i<6;i++){
+    const p=document.getElementById('sc'+i);
+    if(p) p.classList.toggle('on',i===idx);
+  }
+  // progress steps
+  const steps=document.querySelectorAll('.pb-step');
+  steps.forEach((s,i)=>{
+    s.classList.remove('on','done');
+    const c=s.querySelector('.pb-circle');
+    if(i<idx){s.classList.add('done');c.textContent='✓';}
+    else if(i===idx){s.classList.add('on');c.textContent=i===5?'✓':i+1;}
+    else{c.textContent=i+1;}
+  });
+  const prog=document.getElementById('prog');
+  if(prog) window.scrollTo({top:prog.offsetTop-70,behavior:'smooth'});
+}
+
+// Stagger reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:.1});
+document.querySelectorAll('.dg-card,.mc,.ann-card').forEach((el,i)=>{
+  el.style.opacity='0';el.style.transform='translateY(16px)';
+  el.style.transition=`opacity .5s ${i*.04}s ease,transform .5s ${i*.04}s ease`;
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
